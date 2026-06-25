@@ -1,0 +1,110 @@
+Follow the SIMBA pipeline architecture documented in:
+- D:\Projects\SIMBA-RUNBOOKS\TLIAD_Runbook\Project_information\CLAUDE.md (full technical context)
+((D:\Projects\SIMBA-RUNBOOKS\TLIAD_Runbook\scraper.py)
+(D:\Projects\SIMBA-RUNBOOKS\TLIAD_Runbook\orchestrator.py)
+(D:\Projects\SIMBA-RUNBOOKS\TLIAD_Runbook\main.py)
+(D:\Projects\SIMBA-RUNBOOKS\TLIAD_Runbook\file_generator.py)
+(D:\Projects\SIMBA-RUNBOOKS\TLIAD_Runbook\extractor.py)
+(D:\Projects\SIMBA-RUNBOOKS\TLIAD_Runbook\config.py)) so this are the files that make upt the claud.md  read them only if you dont udertand the claude.md file to save tokens
+
+
+- D:\Projects\SIMBA-RUNBOOKS\Runbook_RELPRCLVLINDX\Project_information\PIPELINE_PROMPT.md (file skeletons + rules)
+
+Same structure: config.py, scraper.py, extractor.py, file_generator.py, orchestrator.py, main.py
+Same output: DATA .xls, META .xls, ZIP, master CSV update, timestamped + latest folders
+Same environment: Windows dev, Docker Linux production, all packages pre-installed, os.path.join() everywhere
+
+now weare getting started on a new runnbook(D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\USAF_COPER_Runbook.docx) its docx file you can use a script to read the files since you cant read excel files
+Here is the csv version (D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\USAF_COPER_DATA_20250909 - DATA.csv) of the manual data
+HEre is the xlsx version (D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\USAF_COPER_DATA_20250909.xlsx)
+Meta  file (D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\USAF_COPER_META_20240911.xlsx)
+
+analyze them first before we started 
+thistime we will  have the config.py  add the necessary collumns mapinng since the sub headers and headers in the manual data will be exactly the way they are to every output and in the exact arrangemen  since they are absolute unless other wise
+remember they are absolute so store them in the config .py
+(D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\USAF_COPER_DATA_20250909 - DATA.csv)  analyze these files verry keenly they are verry important  lets get started
+
+lets first start with the scraper.py 
+we need to  visit this link using selenium stealth ensure we mimic human clicks   and winreg too ensure it works for linux too other wise if it cant dont use it also ensure also works for headles true too
+lets visit this link
+(https://www.copera.org/asset-allocation)
+this is a highly dynamic site we are gona have to be highly stealthy we are going to visit 
+thi link  like a human  once the site loads it looks like this (D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\1.png) here is the sample html (D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\sample.txt)
+just below the (Asset Allocation) table there is always a date (As of September 30, 2025)
+we are interested in these  tables and chart (<div class=" col-lg-9 col-md-99"><h1>Asset Allocation</h1><div class="mainContent">
+<p>The PERA Board determines the <a href="https://content.copera.org/asset-classes/#alternatives">strategic</a> asset allocation policy for the fund. The PERA Board’s policy specifies the desired target allocation for each asset class as well as the ranges within which each asset class may operate.&nbsp;The PERA Board commissioned an asset/liability study during 2024, which resulted in the approval of the following policy benchmark weights and ranges, since January 1, 2025:</p>
+
+
+
+<figure class="wp-block-table" tabindex="0" aria-label="Scrollable data table"><table><thead><tr><th>Asset Class</th><th> Policy Benchmark Weight</th><th>Long-Term Target Allocation</th><th>Permissible Range</th></tr></thead><tbody><tr><th>Global Equity</th><td>51.0%</td><td>51%</td><td>45% to 57%</td></tr><tr><th>Fixed Income</th><td>23.0%</td><td>23%</td><td>18% to 28%</td></tr><tr><th>Private Equity</th><td>10.0%</td><td>10%</td><td>5% to 15%</td></tr><tr><th>Real Estate</th><td>10.0%</td><td>10%</td><td>5% to 15%</td></tr><tr><th>Alternatives</th><td>6.0%</td><td>6%</td><td>1% to 11%</td></tr><tr><th>Cash</th><td>0.0%</td><td>0%</td><td>0% to 3%</td></tr><tr><th>Total Fund</th><td>&nbsp;100%</td><td></td><td>&nbsp;</td></tr></tbody></table><figcaption class="wp-element-caption">Asset Allocation by Investment Category</figcaption></figure>
+
+
+
+<h2 style="color:#00793a;" class="wp-block-heading has-dartmouth-green-color has-text-color has-large-font-size">&nbsp;As of September 30, 2025</h2>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" src="https://content.copera.org/wp-content/uploads/2025/11/asset-allocation-11-25.png" alt="A donut chart showing portfolio allocation: Global Equity 56.6%, Fixed Income 19.7%, Real Estate 9%, Private Equity 7.5%, Alternatives 6.7%, Cash 0.5%."></figure>
+
+
+
+<h3 class="wp-block-heading">Quarterly Performance</h3>
+
+
+
+<p><em>Preliminary and unaudited as of September 30, 2025</em></p>
+
+
+
+<h4 class="wp-block-heading">Market Value</h4>
+
+
+
+<figure class="wp-block-table" tabindex="0" aria-label="Scrollable data table"><table><thead><tr><th>Portfolio</th><th>Market Value (in Millions)</th><th>% of Total Fund</th><th>3-Month</th><th>Year-to-Date</th></tr></thead><tbody><tr><th>Global Equity</th><td>$41,703</td><td>56.7%</td><td>6.9%</td><td>16.5%</td></tr><tr><th>Fixed Income</th><td>$15,098</td><td>20.5%</td><td>2.1%</td><td>6.4%</td></tr><tr><th>Private Equity*</th><td>$5,321</td><td>7.2%</td><td>2.9%</td><td>4.4%</td></tr><tr><th>Real Estate**</th><td>$6,598</td><td>9.0%</td><td>2.5%</td><td>3.4%</td></tr><tr><th>Alternatives***</th><td>$4,537</td><td>6.2%</td><td>0.7%</td><td>5.8%</td></tr><tr><th>Cash</th><td>$351</td><td>0.5%</td><td>1.0%</td><td>3.2%</td></tr><tr><th>Total Fund</th><td>$73,608</td><td>100%</td><td>4.3%</td><td>11.5%</td></tr></tbody></table><figcaption class="wp-element-caption">Quarterly Performance</figcaption></figure>
+
+
+
+<p><em>&nbsp;&nbsp;</em>* Private Equity performance is through June 30, 2025, and is based on reporting lags of 3-9 months.<br>&nbsp;** Real Estate performance is through June 30, 2025.<br>*** Alternatives components may have reporting lags of up to 6 months.</p>
+
+
+
+<h4 class="wp-block-heading">&nbsp;Total Return&nbsp;</h4>
+
+
+
+<p><em>(3-, 5-, and 10-year returns are annualized. Total returns are net of fees)</em></p>
+
+
+
+<figure class="wp-block-table" tabindex="0" aria-label="Scrollable data table"><table><thead><tr><th>Portfolio</th><th>1-Year</th><th>3-Year</th><th>5-Year</th><th>10-Year</th></tr></thead><tbody><tr><th>Global Equity</th><td>15.3%</td><td>22.6%</td><td>12.9%</td><td>12.6%</td></tr><tr><th>Fixed Income</th><td>3.2%</td><td>5.5%</td><td>-0.1%</td><td>2.3%</td></tr><tr><th>Private Equity*</th><td>6.9%</td><td>4.5%</td><td>13.1%</td><td>11.4%</td></tr><tr><th>Real Estate**</th><td>3.2%</td><td>-1.8%</td><td>6.7%</td><td>8.2%</td></tr><tr><th>Alternatives***</th><td>8.5%</td><td>8.4%</td><td>8.9%</td><td>7.9%</td></tr><tr><th>Cash</th><td>4.4%</td><td>4.9%</td><td>3.1%</td><td>2.2%</td></tr><tr><th>Total Fund</th><td>10.6%</td><td>14.0%</td><td>9.2%</td><td>9.7%</td></tr></tbody></table><figcaption class="wp-element-caption">Total Returns</figcaption></figure>
+
+
+
+<p>&nbsp;<em>&nbsp;</em>* Private Equity performance is through June 30, 2025, and is based on reporting lags of 3-9 months.<br>&nbsp;** Real Estate performance is through June 30, 2025.<br>*** Alternatives components may have reporting lags of up to 6 months.</p>
+</div><div class="cont-btm"><div class="row "></div></div></div>)
+
+(In a source page, save the data from the table "Asset Allocation" from the columns "Policy Benchmark Weight" and "Long-Term Target Allocation":)
+
+(Also save the data from the table "Market Value" from the columns "Market Value (in Millions)" and "% of Total Fund":)
+
+analyze the sample output  then comback to the runbooks you can see we have a mapping table (D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\2.png)
+analyze it verru keenlyyou can see where the information coms from the tables  we need to make the extractor as dynamic as posible to adapt even if the elements change so no hardcoding we deed it to be as dynamic aspossible to be able to adapt to be context aware i dentify  the tables without hard codding analyze the  ensure the maping is accurate 100% 
+analaze this sample output (D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Project_Information\USAF_COPER_DATA_20250909.xlsx) you can see i didd some anotation by collor to show you the demarcations that helped me in maping between the ("Asset Allocation" from the columns "Policy Benchmark Weight" and "Long-Term Target Allocation":
+) and ( "Market Value" from the columns "Market Value (in Millions)" and "% of Total Fund":
+)  create a robust maping logic  w will have a master file for this (D:\Projects\SIMBA-RUNBOOKS\USAF_COPER\Master_Data\Master_USAF_COPER_DATA.csv) as usual the master file is updated by appending the new row data and no duplicating rows grace fully handle that 
+
+(TIME PERIOD in DATA file: Use data from the report (according to point 2) and convert to format YYYY-Q# (where Q# - number of quarters).
+The date listed on the website is the last day of the quarter (i.e. September is the 3rd quarter, etc.)
+For example: As of September 30, 2023 => 2023-Q3
+) something to note meaning wewill be collecting ((As of September 30, 2025)) we saw be low the market value table storeit in a json  fille this will be like a check we perform be for we pull the data  get into the site pich the date compare with the last or whats on the maste if its not new render no new data if its new proceed with processing  
+add a config setting such that i can bypass this check if i need too other wise the master will be updated and a copy of the master will be saved as xlsx file in the output folder with time stamped subfolders for every run and latest folder that will always hold only ythe latest file on every run learn from the other script  its that simple analyze then create 
+read the other runbook steal ideas 
+
+
+
+
+
+
+
+
+
